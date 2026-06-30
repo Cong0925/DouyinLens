@@ -1,8 +1,8 @@
-from celery import shared_task
+from app.tasks import celery_app
 import asyncio
 
 
-@shared_task(bind=True)
+@celery_app.task(bind=True)
 def analyze_video_task(self, video_id: int):
     """异步分析视频"""
     from app.services.analyzer import VideoAnalyzer

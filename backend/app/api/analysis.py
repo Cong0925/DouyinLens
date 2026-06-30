@@ -17,12 +17,9 @@ async def trigger_analysis(video_id: int, db: AsyncSession = Depends(get_db)):
     if not video:
         raise HTTPException(status_code=404, detail="视频不存在")
 
-    # 注意：Celery 任务需要 Redis 运行，这里简化为同步处理
-    # 在生产环境中应使用: task = analyze_video_task.delay(video_id)
     from app.services.analyzer import VideoAnalyzer
     analyzer = VideoAnalyzer()
-    import asyncio
-    analysis_result = asyncio.run(analyzer.analyze_by_url(video.video_url))
+    analysis_result = await analyzer.analyze_by_url(video.video_url)
 
     analysis = Analysis(
         video_id=video_id,
