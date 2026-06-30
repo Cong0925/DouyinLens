@@ -26,7 +26,7 @@ async def trigger_analysis(video_id: int, db: AsyncSession = Depends(get_db)):
         visual_data=analysis_result.get("visual"),
         text_data=analysis_result.get("text"),
         audio_data=analysis_result.get("audio"),
-        metadata=analysis_result.get("metadata"),
+        extra_data=analysis_result.get("metadata"),
     )
     db.add(analysis)
     await db.commit()

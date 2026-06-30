@@ -27,7 +27,7 @@ def analyze_video_task(self, video_id: int):
                 visual_data=analysis_result.get("visual"),
                 text_data=analysis_result.get("text"),
                 audio_data=analysis_result.get("audio"),
-                metadata=analysis_result.get("metadata"),
+                extra_data=analysis_result.get("metadata"),
             )
             db.add(analysis)
             await db.commit()

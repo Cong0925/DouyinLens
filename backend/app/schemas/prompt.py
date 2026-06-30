@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 
-class PromptBase(Base):
+class PromptBase(BaseModel):
     kling_prompt: str
     negative_prompt: Optional[str] = None
     style_preset: Optional[str] = None
@@ -24,6 +24,6 @@ class PromptResponse(PromptBase):
         from_attributes = True
 
 
-class PromptGenerateRequest(Base):
+class PromptGenerateRequest(BaseModel):
     video_id: int
     style: Optional[str] = "default"

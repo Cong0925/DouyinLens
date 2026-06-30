@@ -11,6 +11,6 @@ class Analysis(Base):
     visual_data = Column(JSON)
     text_data = Column(JSON)
     audio_data = Column(JSON)
-    metadata = Column(JSON)
+    extra_data = Column(JSON)
     summary = Column(Text)
     created_at = Column(DateTime(timezone=True), server_default=func.now())

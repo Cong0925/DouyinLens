@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 
-class VideoBase(Base):
+class VideoBase(BaseModel):
     douyin_id: str
     video_url: str
     cover_url: Optional[str] = None

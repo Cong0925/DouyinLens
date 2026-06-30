@@ -3,7 +3,7 @@ from datetime import datetime
 from typing import Optional
 
 
-class AuthorBase(Base):
+class AuthorBase(BaseModel):
     platform_uid: str
     nickname: str
     avatar_url: Optional[str] = None
